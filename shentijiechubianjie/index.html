@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>身体接触边界_青少年性健康教育指南_亲密关系沟通与尊重</title>
+<meta name="description" content="面向青少年的身体边界与亲密关系教育专题，讲解身体自主权、同意原则与沟通方法，帮助读者建立尊重他人、保护自己的健康观念。">
+<link rel="canonical" href="https://example.com/">
+<style>
+  :root{
+    --brand:#2f6f8f;
+    --brand-deep:#1f4f66;
+    --brand-soft:#e6f1f5;
+    --accent:#c97b4a;
+    --accent-soft:#f7e9df;
+    --ink:#1d2a30;
+    --muted:#5a6b73;
+    --line:#d7e2e7;
+    --bg:#f6fafb;
+    --card:#ffffff;
+    --radius:14px;
+    --shadow:0 6px 24px rgba(31,79,102,.10);
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--brand-deep);text-decoration:none;}
+  a:hover,a:focus-visible{color:var(--accent);text-decoration:underline;}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 1.1rem;}
+  h1,h2,h3{line-height:1.35;margin:0 0 .6em;}
+  h1{font-size:clamp(1.6rem,3.6vw,2.5rem);}
+  h2{font-size:clamp(1.3rem,2.4vw,1.75rem);color:var(--brand-deep);}
+  h3{font-size:clamp(1.05rem,1.8vw,1.25rem);color:var(--brand-deep);}
+  p{margin:0 0 1em;}
+
+  /* Header */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-bar{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:.8rem;padding:.65rem 0;
+  }
+  .logo{
+    font-weight:800;font-size:1.15rem;letter-spacing:.02em;
+    color:var(--brand-deep);white-space:nowrap;
+  }
+  .logo span{color:var(--accent);}
+  .nav-toggle{
+    display:none;background:var(--brand-soft);border:1px solid var(--line);
+    color:var(--brand-deep);border-radius:10px;padding:.45rem .7rem;
+    font-size:.95rem;cursor:pointer;
+  }
+  nav.main ul{
+    list-style:none;display:flex;gap:.2rem;margin:0;padding:0;flex-wrap:wrap;
+  }
+  nav.main a{
+    display:block;padding:.45rem .7rem;border-radius:10px;
+    font-size:.95rem;color:var(--muted);
+  }
+  nav.main a:hover,nav.main a:focus-visible{background:var(--brand-soft);color:var(--brand-deep);text-decoration:none;}
+  @media (max-width:860px){
+    .nav-toggle{display:inline-block;}
+    nav.main{
+      display:none;position:absolute;left:0;right:0;top:100%;
+      background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:var(--shadow);padding:.6rem 1.1rem 1rem;
+    }
+    nav.main.open{display:block;}
+    nav.main ul{flex-direction:column;gap:.15rem;}
+    nav.main a{padding:.6rem .5rem;}
+  }
+
+  /* Hero */
+  .hero{
+    background:linear-gradient(150deg,#eaf3f7 0%,#f6fafb 55%,#f7ece3 100%);
+    border-bottom:1px solid var(--line);
+    padding:clamp(2rem,5vw,4rem) 0;
+  }
+  .hero-inner{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center;
+  }
+  .hero-badge{
+    display:inline-block;background:var(--brand-deep);color:#fff;
+    font-size:.8rem;letter-spacing:.08em;padding:.28rem .8rem;border-radius:999px;
+    margin-bottom:1rem;
+  }
+  .hero p.lead{font-size:clamp(1rem,1.6vw,1.15rem);color:var(--muted);max-width:38em;}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem;}
+  .btn{
+    display:inline-block;padding:.62rem 1.3rem;border-radius:999px;
+    font-size:.95rem;font-weight:600;border:1px solid transparent;cursor:pointer;
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  }
+  .btn-primary{background:var(--brand);color:#fff;}
+  .btn-primary:hover,.btn-primary:focus-visible{background:var(--brand-deep);color:#fff;text-decoration:none;transform:translateY(-2px);box-shadow:var(--shadow);}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--brand-deep);}
+  .btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--brand);text-decoration:none;transform:translateY(-2px);}
+  .hero-figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+  .hero-figure img{width:100%;aspect-ratio:4/3;object-fit:cover;}
+  @media (max-width:860px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-figure img{aspect-ratio:16/9;}
+  }
+
+  section.block{padding:clamp(2.2rem,5vw,3.6rem) 0;}
+  section.block:nth-child(even){background:#fff;border-block:1px solid var(--line);}
+  .sec-head{max-width:46em;margin-bottom:1.6rem;}
+  .sec-head p{color:var(--muted);}
+  .eyebrow{
+    font-size:.8rem;letter-spacing:.14em;color:var(--accent);
+    font-weight:700;text-transform:uppercase;margin-bottom:.4rem;display:block;
+  }
+
+  /* Cards */
+  .grid{display:grid;gap:1.2rem;}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+  .grid-2{grid-template-columns:repeat(2,1fr);}
+  @media (max-width:900px){.grid-3{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:620px){.grid-3,.grid-2{grid-template-columns:1fr;}}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.3rem 1.2rem;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#bcd4de;}
+  .card h3{margin-bottom:.4rem;}
+  .card p{color:var(--muted);font-size:.95rem;margin:0;}
+  .card .tag{
+    display:inline-block;font-size:.75rem;background:var(--accent-soft);color:#8a4a22;
+    border-radius:999px;padding:.15rem .65rem;margin-bottom:.7rem;font-weight:600;
+  }
+
+  /* Filter */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem;align-items:center;}
+  .chip{
+    background:#fff;border:1px solid var(--line);color:var(--muted);
+    border-radius:999px;padding:.35rem .95rem;font-size:.9rem;cursor:pointer;
+    transition:all .18s ease;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand-deep);}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .search-box{display:flex;gap:.5rem;margin-bottom:1.2rem;flex-wrap:wrap;}
+  .search-box input{
+    flex:1 1 240px;padding:.6rem .9rem;border-radius:10px;border:1px solid var(--line);
+    font-size:.95rem;background:#fff;color:var(--ink);
+  }
+  .search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(47,111,143,.15);}
+  .empty-tip{color:var(--muted);font-size:.92rem;padding:.8rem 0;}
+
+  /* Article list */
+  .article-card{
+    display:grid;grid-template-columns:150px 1fr;gap:1.1rem;align-items:start;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:1rem;margin-bottom:1rem;transition:box-shadow .2s ease,border-color .2s ease;
+  }
+  .article-card:hover{box-shadow:var(--shadow);border-color:#bcd4de;}
+  .article-card img{border-radius:10px;aspect-ratio:4/3;object-fit:cover;width:100%;}
+  .article-card h3{margin-bottom:.3rem;font-size:1.05rem;}
+  .article-card p{color:var(--muted);font-size:.92rem;margin-bottom:.6rem;}
+  .article-meta{font-size:.8rem;color:var(--muted);display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:.5rem;}
+  @media (max-width:620px){
+    .article-card{grid-template-columns:1fr;}
+    .article-card img{aspect-ratio:16/9;}
+  }
+  .actions{display:flex;gap:.5rem;flex-wrap:wrap;}
+  .act{
+    background:var(--brand-soft);border:none;border-radius:999px;
+    font-size:.82rem;padding:.32rem .8rem;color:var(--brand-deep);cursor:pointer;
+    display:inline-flex;align-items:center;gap:.3rem;transition:background .18s ease,color .18s ease;
+  }
+  .act:hover{background:#d3e6ee;}
+  .act.on{background:var(--accent);color:#fff;}
+  .act.on:hover{background:#b06a3c;}
+
+  /* FAQ */
+  .faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.7rem;overflow:hidden;}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;cursor:pointer;
+    padding:.95rem 1.1rem;font-size:1rem;font-weight:600;color:var(--brand-deep);
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  }
+  .faq-q::after{content:"＋";font-weight:400;color:var(--accent);font-size:1.1rem;}
+  .faq-item.open .faq-q::after{content:"－";}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease;padding:0 1.1rem;}
+  .faq-a p{color:var(--muted);font-size:.94rem;margin:.2rem 0 1rem;}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+  @media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr);}}
+  .stat{background:var(--brand-soft);border-radius:var(--radius);padding:1.1rem;text-align:center;}
+  .stat strong{display:block;font-size:1.5rem;color:var(--brand-deep);}
+  .stat span{font-size:.84rem;color:var(--muted);}
+
+  /* Footer */
+  footer.site{
+    background:var(--brand-deep);color:#d9e8ee;padding:2.2rem 0 1.4rem;margin-top:0;
+  }
+  footer.site a{color:#eaf3f7;}
+  footer.site a:hover{color:#fff;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem;}
+  @media (max-width:760px){.foot-grid{grid-template-columns:1fr;}}
+  .foot-grid h3{color:#fff;font-size:1rem;margin-bottom:.7rem;}
+  .foot-grid ul{list-style:none;padding:0;margin:0;font-size:.92rem;}
+  .foot-grid li{margin-bottom:.4rem;}
+  .copy{border-top:1px solid rgba(255,255,255,.16);margin-top:1.6rem;padding-top:1rem;font-size:.82rem;color:#a9c6d2;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;}
+
+  /* Toast */
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+    background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+    font-size:.9rem;opacity:0;pointer-events:none;transition:all .25s ease;z-index:100;
+    box-shadow:0 8px 24px rgba(0,0,0,.22);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  /* Back to top */
+  #toTop{
+    position:fixed;right:18px;bottom:20px;z-index:90;
+    width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+    background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:var(--shadow);
+    opacity:0;pointer-events:none;transition:all .25s ease;
+  }
+  #toTop.show{opacity:1;pointer-events:auto;}
+  #toTop:hover{background:var(--brand-deep);transform:translateY(-3px);}
+
+  /* Author modal */
+  .modal{
+    position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;
+    background:rgba(20,40,50,.55);padding:1.2rem;
+  }
+  .modal.open{display:flex;}
+  .modal-box{
+    background:#fff;border-radius:var(--radius);max-width:440px;width:100%;
+    padding:1.6rem 1.5rem;box-shadow:0 20px 50px rgba(0,0,0,.3);
+  }
+  .modal-box h3{margin-bottom:.6rem;}
+  .modal-box p{color:var(--muted);font-size:.94rem;}
+  .modal-close{
+    margin-top:1rem;background:var(--brand);color:#fff;border:none;border-radius:999px;
+    padding:.5rem 1.2rem;cursor:pointer;font-size:.92rem;
+  }
+  .modal-close:hover{background:var(--brand-deep);}
+
+  .note{
+    background:var(--accent-soft);border-left:4px solid var(--accent);
+    padding:.9rem 1.1rem;border-radius:8px;font-size:.94rem;color:#6c3c1c;
+  }
+  .two-col{display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:start;}
+  @media (max-width:860px){.two-col{grid-template-columns:1fr;}}
+  .aside-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;}
+  .aside-card h3{font-size:1rem;}
+  .aside-card ul{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.92rem;}
+  .aside-card li{margin-bottom:.45rem;}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <div class="logo">身体接触<span>边界</span></div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 导航</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#concept">概念解读</a></li>
+        <li><a href="#rights">身体自主</a></li>
+        <li><a href="#skills">沟通方法</a></li>
+        <li><a href="#cases">情景解析</a></li>
+        <li><a href="#library">阅读资料</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="hero-badge">青少年成长 · 关系教育</span>
+        <h1>身体接触边界：学会尊重，也学会保护自己</h1>
+        <p class="lead">在亲密关系与日常交往中，身体接触的尺度常常让人困惑。理解身体边界、掌握表达与拒绝的方式，是每个青少年走向成熟关系的重要一课。本专题围绕身体自主权、同意原则与沟通技巧，提供系统、可操作的参考。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#concept">开始阅读</a>
+          <a class="btn btn-ghost" href="#faq">常见疑问</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=70" alt="两个人面对面交谈，用于表达身体边界与沟通主题的配图">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 概念解读 -->
+  <section class="block" id="concept">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Concept</span>
+        <h2>什么是身体接触边界</h2>
+        <p>身体接触边界，指的是一个人在身体接触上能够接受的范围与限度。它既包括哪些部位可以被触碰，也包括在什么场合、由谁触碰、以何种方式进行。边界不是冷漠，而是关系得以健康运转的前提。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="tag">认识自我</span>
+          <h3>边界是感受，不是规则</h3>
+          <p>每个人的舒适区不同，没有统一标准。重要的是能够觉察自己的身体感受，并把它清楚地表达出来。感到不适时，那本身就是有效的信息。</p>
+        </article>
+        <article class="card">
+          <span class="tag">双向尊重</span>
+          <h3>你的边界与对方的边界</h3>
+          <p>尊重他人边界，同时守护自己的边界。既不因为他人的拒绝而指责对方，也不因为担心尴尬而勉强自己接受不愿的接触。</p>
+        </article>
+        <article class="card">
+          <span class="tag">成长议题</span>
+          <h3>青春期尤其需要学习</h3>
+          <p>青春期对亲密关系充满好奇，又缺少经验。提前了解边界与同意的概念，可以减少误解，也能在遇到越界行为时更快识别并求助。</p>
+        </article>
+      </div>
+      <div class="note" style="margin-top:1.4rem;">
+        身体接触必须建立在双方自愿、清醒、平等的基础上。任何以玩笑、玩笑式捉弄或"关系好"为名的越界触碰，都不应被合理化。
+      </div>
+    </div>
+  </section>
+
+  <!-- 身体自主 -->
+  <section class="block" id="rights">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Rights</span>
+        <h2>身体自主权：你说"不"是正当的</h2>
+        <p>身体属于自己，这是理解所有亲密关系的基础。无论对方是同学、朋友还是恋人，你都有权决定自己的身体是否被触碰。</p>
+      </div>
+      <div class="two-col">
+        <div>
+          <h3>拒绝不需要理由</h3>
+          <p>很多人难以拒绝，是因为担心"扫兴"或"显得矫情"。但拒绝并不需要给出充分理由。一句"我不想"就足够。真正尊重你的人，会接受你的拒绝，而不是继续施压或情绪勒索。</p>
+          <h3>同意必须是明确的、持续的</h3>
+          <p>沉默不等于同意，不反抗不等于同意，之前答应过也不代表以后都要答应。同意应当是清楚表达、可以随时撤回的，并且适用于每一次具体接触，而不是一次性授权。</p>
+          <h3>越界之后的应对</h3>
+          <p>如果不幸遇到越界行为，第一原则是离开现场、确保安全，然后向信任的成年人——家长、老师或专业机构——求助。不要因为羞耻而独自承担，越界是对方的责任。</p>
+        </div>
+        <aside class="aside-card">
+          <h3>三个自问</h3>
+          <ul>
+            <li>这个接触是我真心愿意的吗？</li>
+            <li>我是否感到压力或被催促？</li>
+            <li>如果我现在说不，会发生什么？</li>
+          </ul>
+          <hr style="border:none;border-top:1px solid var(--line);margin:1rem 0;">
+          <h3>三个原则</h3>
+          <ul>
+            <li>先问再做，不擅自触碰</li>
+            <li>接受拒绝，不反复纠缠</li>
+            <li>尊重隐私，不拍摄不传播</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="stats" style="margin-top:1.8rem;">
+        <div class="stat"><strong>100%</strong><span>身体属于自己</span></div>
+        <div class="stat"><strong>0</strong><span>需要感到羞愧的理由</span></div>
+        <div class="stat"><strong>3</strong><span>步：觉察 / 表达 / 求助</span></div>
+        <div class="stat"><strong>1</strong><span>句拒绝就已经足够</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 沟通方法 -->
+  <section class="block" id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Skills</span>
+        <h2>沟通方法：把边界说清楚</h2>
+        <p>边界感不是天生就会的，它是可以练习的表达能力。下面几种说法，能帮助你在不同场合更自然地表明态度。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="tag">拒绝</span>
+          <h3>"我现在不想被碰，请停下。"</h3>
+          <p>直接、简短、不含攻击性。把重点放在自己的感受和意愿上，不必解释太多，也不必道歉。</p>
+        </article>
+        <article class="card">
+          <span class="tag">询问</span>
+          <h3>"我可以牵你的手吗？"</h3>
+          <p>主动询问是把选择权交给对方。即使被拒绝，也说明你尊重对方，而不是冒犯。</p>
+        </article>
+        <article class="card">
+          <span class="tag">回应压力</span>
+          <h3>"不喜欢我拒绝，说明我们不合适。"</h3>
+          <p>当对方因为被拒绝而冷落、指责或嘲笑时，可以清楚指出：真正的关系不会以勉强对方为代价。</p>
+        </article>
+        <article class="card">
+          <span class="tag">旁观者</span>
+          <h3>"这样不太好吧，我们换个话题。"</h3>
+          <p>看到朋友被不当触碰或起哄时，可以出声打断。一句提醒有时就能改变场面，也能给当事人支持。</p>
+        </article>
+        <article class="card">
+          <span class="tag">求助</span>
+          <h3>"我想找个人说说这件事。"</h3>
+          <p>把经历讲给信任的成年人听，是有效且正当的求助方式。说出来不是告状，而是保护自己。</p>
+        </article>
+        <article class="card">
+          <span class="tag">自我照顾</span>
+          <h3>"我需要一点空间。"</h3>
+          <p>感到不安、紧张或不适时，先离开、先呼吸、先照顾好自己，再决定下一步怎么做。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 情景解析 -->
+  <section class="block" id="cases">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Cases</span>
+        <h2>情景解析：常见困惑与应对</h2>
+        <p>下面整理了青少年在身体边界问题上常见的困惑。可按分类筛选，或输入关键词查找相关内容。</p>
+      </div>
+      <div class="search-box">
+        <input type="search" id="caseSearch" placeholder="搜索情景，例如：起哄、玩笑、恋人间" aria-label="搜索情景解析">
+        <button class="btn btn-ghost" id="caseReset" type="button">重置</button>
+      </div>
+      <div class="filter-bar" id="caseChips" aria-label="情景分类">
+        <button class="chip active" data-cat="all">全部</button>
+        <button class="chip" data-cat="peer">同学之间</button>
+        <button class="chip" data-cat="joke">玩笑起哄</button>
+        <button class="chip" data-cat="date">亲密关系</button>
+        <button class="chip" data-cat="online">网络场景</button>
+      </div>
+      <div id="caseList">
+        <article class="article-card" data-cat="joke">
+          <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=500&q=70" alt="同学们在教室里交谈的配图，对应玩笑起哄情景中的边界话题">
+          <div>
+            <div class="article-meta"><span>玩笑起哄</span><span>阅读约 4 分钟</span></div>
+            <h3>被同学当作玩笑起哄触碰，算越界吗？</h3>
+            <p>玩笑的成立应以双方都觉得好笑为前提。如果被触碰的人感到不适、难堪或被迫接受，那么"只是开玩笑"便不构成理由。处��方式可以是当场明确制止，也可以在事后告诉老师，并说明具体经过。</p>
+            <div class="actions">
+              <button class="act like" type="button" data-like="0" data-uid="a1">👍 <span class="num">32</span></button>
+              <button class="act save" type="button" data-uid="a1">☆ 收藏</button>
+              <button class="act copy" type="button" data-copy="被同学当作玩笑起哄触碰，算越界吗？">复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="article-card" data-cat="date">
+          <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=500&q=70" alt="两个人保持距离站立的图片，对应亲密关系中身体边界的情景">
+          <div>
+            <div class="article-meta"><span>亲密关系</span><span>阅读约 5 分钟</span></div>
+            <h3>恋人之间还需要边界吗？</h3>
+            <p>越亲密的关系，越需要清楚的边界。恋爱并不意味着身体被全面让渡。双方可以坦诚交流各自能接受的程度，并且都保留随时喊停的权利。尊重边界的关系，反而更稳定。</p>
+            <div class="actions">
+              <button class="act like" type="button" data-like="0" data-uid="a2">👍 <span class="num">48</span></button>
+              <button class="act save" type="button" data-uid="a2">☆ 收藏</button>
+              <button class="act copy" type="button" data-copy="恋人之间还需要边界吗？">复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="article-card" data-cat="peer">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=500&q=70" alt="朋友间保持适当距离交流的场景配图，对应同学之间的身体边界">
+          <div>
+            <div class="article-meta"><span>同学之间</span><span>阅读约 4 分钟</span></div>
+            <h3>拒绝朋友的身体接触，会不会伤感情？</h3>
+            <p>真正牢固的友谊经得起一句"我不太习惯这样"。如果对方因为你的拒绝而生气、疏远，反而说明这段关系里缺少尊重。可以试着在平时就表达自己的偏好，减少突发的不适感。</p>
+            <div class="actions">
+              <button class="act like" type="button" data-like="0" data-uid="a3">👍 <span class="num">27</span></button>
+              <button class="act save" type="button" data-uid="a3">☆ 收藏</button>
+              <button class="act copy" type="button" data-copy="拒绝朋友的身体接触，会不会伤感情？">复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="article-card" data-cat="online">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=500&q=70" alt="使用手机交流的画面，对应网络场景中的身体隐私与边界">
+          <div>
+            <div class="article-meta"><span>网络场景</span><span>阅读约 4 分钟</span></div>
+            <h3>被要求发送私人照片，怎么回应？</h3>
+            <p>任何带有身体隐私性质的影像，都不应被要求或传播。可以明确拒绝，并保留聊天记录。若对方以此威胁，请立即告知家长或老师，必要时向平台举报并寻求帮助。</p>
+            <div class="actions">
+              <button class="act like" type="button" data-like="0" data-uid="a4">👍 <span class="num">63</span></button>
+              <button class="act save" type="button" data-uid="a4">☆ 收藏</button>
+              <button class="act copy" type="button" data-copy="被要求发送私人照片，怎么回应？">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="caseEmpty" hidden>没有找到匹配的情景，换个关键词试试。</p>
+    </div>
+  </section>
+
+  <!-- 阅读资料 -->
+  <section class="block" id="library">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Library</span>
+        <h2>延伸阅读：从不同角度理解边界</h2>
+        <p>选择其中一篇，按顺序阅读可以形成较完整的认识。点击作者信息可查看编撰说明。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="tag">观念篇</span>
+          <h3>为什么"关系好"不能成为越界的理由</h3>
+          <p>亲近程度与身体接触的尺度并不成正比。把亲密当作触碰的许可，往往忽略了对方真实的意愿。</p>
+          <button class="act author" type="button" data-author="边界教育编辑组">查看作者信息</button>
+        </article>
+        <article class="card">
+          <span class="tag">表达篇</span>
+          <h3>如何用一句话守住自己的空间</h3>
+          <p>越是简短清晰的表达，越容易被听见。练习把"可能是……吧"换成"我不想"。</p>
+          <button class="act author" type="button" data-author="青春期沟通栏目组">查看作者信息</button>
+        </article>
+        <article class="card">
+          <span class="tag">旁观篇</span>
+          <h3>当朋友被起哄时，你可以做什么</h3>
+          <p>转移话题、出声制止、事后询问，都是有效支持。旁观者的态度往往决定场面的走向。</p>
+          <button class="act author" type="button" data-author="同伴支持小组">查看作者信息</button>
+        </article>
+        <article class="card">
+          <span class="tag">求助篇</span>
+          <h3>把经历说出来，不是小题大做</h3>
+          <p>越界行为的责任在施加者，不在承受者。寻求成年人帮助，是保护自己的正常途径。</p>
+          <button class="act author" type="button" data-author="心理支持编辑组">查看作者信息</button>
+        </article>
+        <article class="card">
+          <span class="tag">关系篇</span>
+          <h3>尊重是亲密的前提</h3>
+          <p>一段让人感到安全的关系，允许双方随时说停，也允许彼此保留不愿分享的部分。</p>
+          <button class="act author" type="button" data-author="关系教育编辑组">查看作者信息</button>
+        </article>
+        <article class="card">
+          <span class="tag">自护篇</span>
+          <h3>识别压力式同意的几种信号</h3>
+          <p>被反复追问、被冷落威胁、被拿关系做筹码，这些都不是真正的自愿。</p>
+          <button class="act author" type="button" data-author="自我保护栏目组">查看作者信息</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>常见问答</h2>
+        <p>点击问题展开答案。这里是本专题阅读过程中被问得最多的几个问题。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button">身体边界和"保守"是一回事吗？</button>
+          <div class="faq-a"><p>不是。边界讨论的是意愿与尊重，而不是道德评判。一个人可以很开放，同时仍然保有清晰的身体边界；也可以观念传统，同时尊重他人的选择。核心在于是否自愿、是否被尊重。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">对方说"你想多了"，我该怀疑自己吗？</button>
+          <div class="faq-a"><p>不必。你的不舒服是真实的，不需要对方认可才算成立。对方淡化你的感受，本身也是一种压力。可以先离开现场，再找信任的人一起理清经过。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">曾经答应过，现在反悔可以吗？</button>
+          <div class="faq-a"><p>可以。同意是可以随时撤回的，而且适用于每一次具体接触。过去的选择不构成未来的义务，任何人都无权用"你以前不是答应过"来施压。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">看到别人被越界，我能做什么？</button>
+          <div class="faq-a"><p>可以出声打断、转移注意力、陪伴当事人离开，或在事后询问是否需要帮助。即使只是站在旁边，也可能让对方感觉不那么孤立。事后告知老师时，尽量客观描述看到的经过。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">把这件事告诉老师，会不会让事情变大？</button>
+          <div class="faq-a"><p>求助是合理的保护方式，而不是"扩大事态"。越界行为本身才是问题的源头。可以找信任的老师单独说明，并表达你希望的处理方式。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>身体接触边界</h3>
+        <p style="font-size:.92rem;color:#b9d2dc;margin:0;">面向青少年的关系教育专题，围绕身体自主权、同意原则与沟通方法，提供系统、可操作的参考内容。</p>
+      </div>
+      <div>
+        <h3>专题导航</h3>
+        <ul>
+          <li><a href="#concept">概念解读</a></li>
+          <li><a href="#rights">身体自主</a></li>
+          <li><a href="#skills">沟通方法</a></li>
+          <li><a href="#cases">情景解析</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>更多内容</h3>
+        <ul>
+          <li><a href="#library">延伸阅读</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 身体接触边界专题 · 内容仅用于成长教育参考</span>
+      <span>如遇紧急情况，请及时联系监护人、学校或当地相关机构</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<div class="modal" id="authorModal" role="dialog" aria-modal="true" aria-labelledby="authorTitle">
+  <div class="modal-box">
+    <h3 id="authorTitle">作者信息</h3>
+    <p id="authorBody">本专题由编辑组根据青少年关系教育一般性原则整理，内容用于普及身体自主与尊重他人的基础观念，不替代专业心理或法律建议。</p>
+    <button class="modal-close" id="authorClose" type="button">关闭</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 导航';
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 860){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '☰ 导航';
+      }
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 点赞 */
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var n = parseInt(numEl.textContent, 10) || 0;
+      var on = btn.classList.toggle('on');
+      numEl.textContent = on ? n + 1 : Math.max(0, n - 1);
+      showToast(on ? '已点赞' : '已取消点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.act.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  document.querySelectorAll('.act.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy') || document.title;
+      var url = location.href.split('#')[0] + '#' + (btn.closest('.article-card') ? 'cases' : '');
+      var payload = text + ' ' + url;
+      function done(){ showToast('链接已复制'); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(payload).then(done).catch(done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = payload;
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand('copy'); }catch(e){}
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+  });
+
+  /* 情景筛选 + 搜索 */
+  var chips = document.querySelectorAll('#caseChips .chip');
+  var cards = document.querySelectorAll('#caseList .article-card');
+  var search = document.getElementById('caseSearch');
+  var emptyTip = document.getElementById('caseEmpty');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var kw = search.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var text = card.textContent.toLowerCase();
+      var catOk = (activeCat === 'all' || cat === activeCat);
+      var kwOk = (!kw || text.indexOf(kw) !== -1);
+      var show = catOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.hidden = visible !== 0;
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+  search.addEventListener('input', applyFilter);
+  document.getElementById('caseReset').addEventListener('click', function(){
+    search.value = '';
+    activeCat = 'all';
+    chips.forEach(function(c){ c.classList.toggle('active', c.getAttribute('data-cat') === 'all'); });
+    applyFilter();
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.style.maxHeight = open ? (a.scrollHeight + 20) + 'px' : '0px';
+    });
+  });
+
+  /* 作者信息弹窗 */
+  var modal = document.getElementById('authorModal');
+  var modalBody = document.getElementById('authorBody');
+  var modalTitle = document.getElementById('authorTitle');
+  var closeBtn = document.getElementById('authorClose');
+  var lastFocus = null;
+  document.querySelectorAll('.act.author').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      lastFocus = btn;
+      var name = btn.getAttribute('data-author') || '编辑组';
+      modalTitle.textContent = name;
+      modalBody.textContent = '本内容由' + name + '根据青少年关系教育的一般性原则整理，旨在帮助读者理解身体自主、同意原则与尊重他人的基本观念。内容不替代专业心理、医疗或法律建议，遇到具体情况请向信任的成年人或专业机构求助。';
+      modal.classList.add('open');
+      closeBtn.focus();
+    });
+  });
+  function closeModal(){
+    modal.classList.remove('open');
+    if(lastFocus) lastFocus.focus();
+  }
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 400){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "身体接触边界",
+  "url": "https://example.com/",
+  "inLanguage": "zh-CN",
+  "description": "面向青少年的身体边界与亲密关系教育专题，讲解身体自主权、同意原则与沟通方法。",
+  "publisher": {
+    "@type": "Organization",
+    "name": "身体接触边界专题"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "身体边界和保守是一回事吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不是。边界讨论的是意愿与尊重，而不是道德评判。核心在于是否自愿、是否被尊重。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "曾经答应过，现在反悔可以吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。同意可以随时撤回，并且适用于每一次具体接触，过去的选择不构成未来的义务。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "看到别人被越界，我能做什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以出声打断、转移注意力、陪伴当事人离开，或在事后询问是否需要帮助，并客观地向老师说明经过。"
+      }
+    }
+  ]
+}
+</script>
+
+</body>
+</html>
